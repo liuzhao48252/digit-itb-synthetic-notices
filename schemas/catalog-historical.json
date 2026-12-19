@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "const": {
+        "en": {
+          "deadline": "18:00",
+          "exception": "FIRST_TIME_IN_PERSON",
+          "paragraph": "EN-4"
+        },
+        "fr": {
+          "deadline": "18:00",
+          "exception": "FIRST_TIME_IN_PERSON",
+          "paragraph": "FR-5"
+        },
+        "notice": "SYN-01",
+        "version": "v1"
+      }
+    }
+  ]
+}
