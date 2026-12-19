@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "en": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "type": "string"
+        },
+        "exception": {
+          "type": "string"
+        },
+        "paragraph": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paragraph",
+        "deadline",
+        "exception"
+      ],
+      "type": "object"
+    },
+    "fr": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "type": "string"
+        },
+        "exception": {
+          "type": "string"
+        },
+        "paragraph": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paragraph",
+        "deadline",
+        "exception"
+      ],
+      "type": "object"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "notice",
+    "version",
+    "en",
+    "fr"
+  ],
+  "type": "object"
+}

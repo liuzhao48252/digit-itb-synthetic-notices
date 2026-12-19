@@ -1,0 +1,14 @@
+{
+  "en": {
+    "deadline": "18:00",
+    "exception": "FIRST_TIME_IN_PERSON",
+    "paragraph": "EN-7"
+  },
+  "fr": {
+    "deadline": "18:00",
+    "exception": "FIRST_TIME_IN_PERSON",
+    "paragraph": "FR-8"
+  },
+  "notice": "SYN-01",
+  "version": "v2"
+}

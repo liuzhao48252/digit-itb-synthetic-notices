@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "shape",
+    "current",
+    "historical"
+  ],
+  "cases": {
+    "v2-current": [
+      true,
+      true,
+      false
+    ],
+    "v1-replay": [
+      true,
+      false,
+      true
+    ],
+    "v2-mixed-paragraph": [
+      true,
+      false,
+      false
+    ],
+    "v2-wrong-exception": [
+      true,
+      false,
+      false
+    ],
+    "missing-en": [
+      false,
+      false,
+      false
+    ]
+  }
+}
