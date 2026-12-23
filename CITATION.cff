@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this version and include the commit identifier when reporting a run."
+type: software
+title: "Five synthetic bilingual notice validation cases"
+authors:
+  - family-names: "Liu"
+    given-names: "Zhao"
+    orcid: "https://orcid.org/0009-0005-0777-8071"
+version: "1.0.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/liuzhao48252/digit-itb-synthetic-notices"
+abstract: "Five English and French notice records tested for structural validity and membership in current and historical catalogs."
+license: Apache-2.0
