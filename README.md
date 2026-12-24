@@ -1,6 +1,31 @@
-# Five synthetic bilingual notice validation cases
+# Can a valid bilingual notice cite a stale paragraph?
 
-Five invented EN/FR JSON notices demonstrate the difference between shape validation, validation against a pinned current catalog, and intentional replay against a pinned historical catalog. This is a standalone example, not an official European Commission test or a translation-quality assessment. There are no production data in the package.
+Both languages give the same deadline and exception. The English copy cites EN-7 from version 2. The French copy points to FR-5 from version 1. A shape check accepts the notice. The pinned catalog catches the mismatch.
+
+Compare [the mixed notice](examples/v2-mixed-paragraph.json) with [its current counterpart](examples/v2-current.json). Only the French paragraph changes, from FR-5 to FR-8.
+
+## Reproduce the fifteen checks
+
+Use Python 3.9+ from the repository root.
+
+```sh
+python3 -m pip install jsonschema==4.26.0
+python3 verify.py
+```
+
+| Synthetic notice | Structure | Current catalog | Historical catalog |
+|---|---|---|---|
+| Current v2 | Pass | Pass | Reject |
+| Historical v1 | Pass | Reject | Pass |
+| Mixed versions | Pass | Reject | Reject |
+| Wrong exception | Pass | Reject | Reject |
+| Missing English record | Reject | Reject | Reject |
+
+A successful run matches the expected decision in all 15 cells, including the rejections. The historical mode lets you recheck an older record under the version in force at the time.
+
+## Scope
+
+These five invented English and French notices test structured values against a closed catalog. They contain no production data. The exercise does not assess translation quality. The checks run locally and have not been run in the EU ITB service.
 
 ## Files
 
@@ -8,34 +33,6 @@ Five invented EN/FR JSON notices demonstrate the difference between shape valida
 - `schemas/`: JSON Schema Draft 7 shape and current/historical catalog constraints.
 - `validation-config/`: synthetic catalog snapshots and proposed ITB configuration.
 - `expected-results/matrix.json`: expected pass/fail results, in shape, current, historical order.
-
-## Reproduce locally
-
-Use Python 3 and `jsonschema==4.26.0`. From the repository root:
-
-```sh
-python3 - <<'PYTHON'
-import json
-from pathlib import Path
-from jsonschema import Draft7Validator
-def load(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-matrix = load("expected-results/matrix.json")
-shape = load("schemas/shape.json")
-validators = {"shape": Draft7Validator(shape)}
-for mode in ("current", "historical"):
-    validators[mode] = Draft7Validator({"allOf": [
-        shape, load(f"schemas/catalog-{mode}.json")
-    ]})
-for case, expected in matrix["cases"].items():
-    data = load(f"examples/{case}.json")
-    observed = [validators[mode].is_valid(data) for mode in matrix["columns"]]
-    assert observed == expected, (case, expected, observed)
-    print(case, observed)
-PYTHON
-```
-
-All fifteen expectations can be checked offline after the dependency is installed. The local check does not claim that the configuration has been run in the EU ITB service.
 
 ## Stage a validation domain in ITB
 
